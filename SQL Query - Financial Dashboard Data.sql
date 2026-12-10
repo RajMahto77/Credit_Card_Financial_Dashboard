@@ -66,6 +66,25 @@ DELIMITER ','
 CSV HEADER;
 
 
+-- 4. Insert additional data into SQL, using same COPY function
+
+-- copy additional data (week-53) in cc_detail table
+
+COPY cc_detail
+FROM 'D:\cc_add.csv' 
+DELIMITER ',' 
+CSV HEADER;
+
+
+-- copy additional data (week-53) in cust_detail table 
+
+COPY cust_detail
+FROM 'D:\cust_add.csv' 
+DELIMITER ',' 
+CSV HEADER;
+
+
+The Problem which I face while doing SQl Query : 
 
 -- If you are getting below error, then use the below point:  
    -- ERROR:  date/time field value out of range: "0"
@@ -77,22 +96,3 @@ CSV HEADER;
 SET datestyle TO 'ISO, DMY';
 
 -- Now, try to COPY the csv files!
-
-
--- 4. Insert additional data into SQL, using same COPY function
-
--- copy additional data (week-53) in cc_detail table
-
-COPY cc_detail
-FROM 'D:\cc_add.csv' 
-DELIMITER ',' 
-CSV HEADER;
-
-
--- copy additional data (week-53) in cust_detail table (remember to update the file name and file location in below query)
-
-COPY cust_detail
-FROM 'D:\cust_add.csv' 
-DELIMITER ',' 
-CSV HEADER;
-
